@@ -1,14 +1,13 @@
 Name: dosfstools
 Summary: Utilities for making and checking MS-DOS FAT filesystems on Linux
-Version: 4.1
-Release: 12%{?dist}
+Version: 4.2
+Release: 1%{?dist}
 License: GPLv3+
-Source0: http://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.xz
-URL: http://github.com/dosfstools/dosfstools
-# https://github.com/dosfstools/dosfstools/issues/111
-Patch0: dosfstools-4.1-fix-cluster-size-auto-detect-for-4k-disks.patch
+Source0: https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+URL: https://github.com/dosfstools/dosfstools
 
 BuildRequires: gcc
+BuildRequires: make
 
 %description
 The dosfstools package includes the mkdosfs and dosfsck utilities,
@@ -17,7 +16,6 @@ drives or on floppies.
 
 %prep
 %setup -q
-%patch0 -p1 -b .fix-cluster-size-auto-detect-for-4k-disks
 
 %build
 %configure --enable-compat-symlinks
@@ -26,14 +24,24 @@ drives or on floppies.
 %install
 %make_install PREFIX=%{_prefix}
 
+# license file is in the licenses not in the doc
+rm -f %{buildroot}%{_docdir}/%{name}/COPYING
+
 %files
 %license COPYING
-%doc ChangeLog doc/*
+%doc NEWS README ChangeLog doc/*
 %{_sbindir}/*
 %{_mandir}/man8/*
 
 
 %changelog
+* Mon Feb  1 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 4.2-1
+- New version
+  Resolves: rhbz#1922767
+
+* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.1-13
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
+
 * Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.1-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
