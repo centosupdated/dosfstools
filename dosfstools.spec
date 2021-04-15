@@ -1,7 +1,7 @@
 Name: dosfstools
 Summary: Utilities for making and checking MS-DOS FAT filesystems on Linux
 Version: 4.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Source0: https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 URL: https://github.com/dosfstools/dosfstools
@@ -35,6 +35,9 @@ rm -f %{buildroot}%{_docdir}/%{name}/COPYING
 
 
 %changelog
+* Thu Apr 15 2021 Mohan Boddu <mboddu@redhat.com> - 4.2-2
+- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+
 * Mon Feb  1 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 4.2-1
 - New version
   Resolves: rhbz#1922767
