@@ -1,3 +1,4 @@
+--- !Policy
 product_versions:
   - rhel-9
 decision_context: osci_compose_gate
