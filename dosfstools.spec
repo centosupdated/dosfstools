@@ -1,10 +1,15 @@
 Name: dosfstools
 Summary: Utilities for making and checking MS-DOS FAT filesystems on Linux
 Version: 4.2
-Release: 3%{?dist}
+Release: 3.1%{?dist}
 License: GPLv3+
 Source0: https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 URL: https://github.com/dosfstools/dosfstools
+%if 0%{?facebook}
+# Add flag to skip validate_volume_label
+# Backport of https://github.com/dosfstools/dosfstools/pull/184
+Patch100: skip-validate-volume-label.patch
+%endif
 
 BuildRequires: gcc
 BuildRequires: make
@@ -16,6 +21,9 @@ drives or on floppies.
 
 %prep
 %setup -q
+%if 0%{?facebook}
+%patch100 -p1
+%endif
 
 %build
 %configure --enable-compat-symlinks
@@ -35,6 +43,10 @@ rm -f %{buildroot}%{_docdir}/%{name}/COPYING
 
 
 %changelog
+* Thu Oct 20 2022 Davide Cavalca <dcavalca@centosproject.org> - 4.2-3.1
+- Hyperscale build
+- Backport upstream PR to relax volume label checks
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 4.2-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
